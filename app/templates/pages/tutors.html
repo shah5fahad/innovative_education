@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Our Tutors | Innovative Education{% endblock %}
+{% block content %}
+<section class="page-hero container"><p class="eyebrow">OUR TUTORS</p><h1>Meet Our<br>Expert Educators.</h1><p>Experienced IB educators dedicated to your academic growth.</p></section>
+<section class="container tutor-grid">
+{% for tutor in tutors %}
+<article class="tutor-card"><div class="tutor-photo"><span>{{ tutor.initials }}</span></div><div class="tutor-info"><h3>{{ tutor.name }}</h3><p class="tutor-role">{{ tutor.role }}</p><p>{{ tutor.subjects }}</p><a href="{{ url_for('main.contact') }}" aria-label="Enquire about {{ tutor.name }}">→</a></div></article>
+{% endfor %}
+</section>
+<section class="container cta-band"><div><p class="eyebrow">LEARN WITH THE RIGHT GUIDE</p><h2>Find the educator who fits your goals.</h2><p>Talk to our team about your subject and learning needs.</p></div><a class="btn btn-dark" href="{{ url_for('main.contact') }}">Meet Our Team →</a></section>
+{% endblock %}

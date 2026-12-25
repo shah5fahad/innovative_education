@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Programmes | Innovative Education{% endblock %}
+{% block content %}
+<section class="page-hero container"><p class="eyebrow">OUR PROGRAMMES</p><h1>Programmes Designed<br>for Every Stage.</h1><p>Structured support for MYP and IBDP students with a focus on concept clarity, academic growth and real-world skills.</p></section>
+<section class="container programme-grid">
+    {% for item in programmes %}
+    <article class="programme-card">
+        <div class="programme-art {% if loop.index == 2 %}art-dark{% endif %}"><span>{{ "01" if loop.index == 1 else "02" }}</span><div class="art-shape"></div></div>
+        <div class="programme-body"><p class="eyebrow">{{ item.eyebrow }}</p><h2>{{ item.title }}</h2><p>{{ item.description }}</p><span class="tag">{{ item.tag }}</span><a class="circle-arrow" href="{{ url_for('main.contact') }}">→</a></div>
+    </article>
+    {% endfor %}
+</section>
+<section class="section container"><div class="section-heading"><p class="eyebrow">WHY CHOOSE OUR PROGRAMMES?</p><h2>Support for every step<br>of the learning journey.</h2></div><div class="feature-grid">
+    <article class="feature-card"><span>✧</span><h3>Personalised Learning Plans</h3><p>Clear goals and a plan built around the student.</p></article>
+    <article class="feature-card"><span>◇</span><h3>Concept Clarity</h3><p>Strong foundations that support long-term progress.</p></article>
+    <article class="feature-card"><span>⌘</span><h3>Experienced IB Educators</h3><p>Subject guidance from dedicated educators.</p></article>
+    <article class="feature-card"><span>▣</span><h3>Flexible Online Classes</h3><p>Convenient learning designed around busy schedules.</p></article>
+</div></section>
+{% endblock %}
