@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}About Us | Innovative Education{% endblock %}
+{% block content %}
+<section class="page-hero container"><p class="eyebrow">ABOUT INNOVATIVE EDUCATION</p><h1>Innovate. Educate.<br><span class="blue-text">Inspire.</span></h1><p>We believe every student can make meaningful progress when the right guidance, learning environment and tools come together.</p></section>
+<section class="container about-layout"><div class="about-highlight"><span>IE</span><p>Curiosity builds understanding. Understanding creates confidence.</p></div><div><p class="eyebrow">OUR APPROACH</p><h2>Learning designed around the student.</h2><p>Innovative Education brings together personalised academic support, experienced IB educators and thoughtful learning technology. Our focus is to help MYP and IBDP students develop strong concepts, effective study habits and confidence in their learning.</p><p>We aim to make learning clear, engaging and connected to each student's goals.</p><a class="btn btn-dark" href="{{ url_for('main.contact') }}">Start a Conversation →</a></div></section>
+<section class="container values-grid"><article><b>01</b><h3>Personalised</h3><p>Every learner has a different starting point and ambition.</p></article><article><b>02</b><h3>Purposeful</h3><p>We focus on concept clarity and meaningful progress.</p></article><article><b>03</b><h3>Forward-thinking</h3><p>We combine expert teaching with evolving learning tools.</p></article></section>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Innovative Education | The Future of Learning Is Here{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-copy">
+            <p class="eyebrow">INNOVATE <b>·</b> EDUCATE <b>·</b> INSPIRE</p>
+            <h1>The Future<br>of Learning Is <span>Here.</span></h1>
+            <p class="hero-lead">Personalised IB education, expert educators and AI-powered learning for MYP and IBDP students worldwide.</p>
+            <div class="hero-actions">
+                <a class="btn btn-dark" href="{{ url_for('main.contact') }}">Book a Free Consultation <span>→</span></a>
+                <a class="btn btn-light" href="{{ url_for('main.programmes') }}">Explore Programmes</a>
+            </div>
+            <div class="trust-row"><div class="avatar-stack"><span>PG</span><span>IM</span><span>N</span><span>IB</span></div><small>Trusted by IB students and parents worldwide</small></div>
+        </div>
+        <div class="hero-visual">
+            <img src="{{ url_for('static', filename='images/hero-learning.webp') }}" alt="Bright modern study desk with a laptop">
+            <div class="vertical-note">INNOVATE<br>EDUCATE<br>INSPIRE</div>
+        </div>
+    </div>
+</section>
+
+<section class="pathways container">
+    <a href="{{ url_for('main.programmes') }}" class="pathway"><span class="path-icon">♧</span><span><strong>MYP 1 – 2</strong><small>Build strong foundations<br>in all subjects</small></span><b>→</b></a>
+    <a href="{{ url_for('main.programmes') }}" class="pathway"><span class="path-icon">▥</span><span><strong>MYP 3 – 5</strong><small>Concept clarity, exam skills<br>and holistic growth</small></span><b>→</b></a>
+    <a href="{{ url_for('main.programmes') }}" class="pathway"><span class="path-icon">♧</span><span><strong>IBDP Year 1 – 2</strong><small>Expert support for HL & SL<br>subjects</small></span><b>→</b></a>
+</section>
+
+<section class="section container">
+    <div class="section-heading split-heading">
+        <div><p class="eyebrow">OUR SUBJECTS</p><h2>Expert Support<br>Across IB Subjects.</h2></div>
+        <a class="text-link" href="{{ url_for('main.subjects') }}">View All Subjects →</a>
+    </div>
+    <div class="subject-strip">
+        {% for icon, name, level, category in subjects %}
+        <a href="{{ url_for('main.subjects') }}" class="subject-mini"><span>{{ icon }}</span><strong>{{ name }}</strong></a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="ai-banner container">
+    <div><p class="eyebrow">AI LEARNING PLATFORM</p><h2>Personalised learning,<br>powered by AI.</h2><p>Smart practice, instant feedback and learning support designed around each student.</p><a class="text-link" href="{{ url_for('main.ai_learning') }}">Discover AI Learning →</a></div>
+    <div class="ai-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orb orb-three"></div></div>
+</section>
+
+<section class="section container why-section">
+    <div class="section-heading"><p class="eyebrow">THE INNOVATIVE DIFFERENCE</p><h2>Learning that moves<br>every student forward.</h2></div>
+    <div class="feature-grid">
+        <article class="feature-card"><span>✧</span><h3>Personalised Learning Plans</h3><p>Learning pathways shaped around each student's goals and pace.</p></article>
+        <article class="feature-card"><span>◇</span><h3>Concept Clarity & Exam Skills</h3><p>Build understanding, confidence and effective exam technique.</p></article>
+        <article class="feature-card"><span>⌘</span><h3>Experienced IB Educators</h3><p>Learn with educators who understand the IB curriculum.</p></article>
+        <article class="feature-card"><span>▣</span><h3>Flexible Online Classes</h3><p>Access focused support from wherever you learn best.</p></article>
+    </div>
+</section>
+<section class="cta-band container"><div><p class="eyebrow">YOUR NEXT STEP STARTS HERE</p><h2>Let's find the right learning path.</h2><p>Tell us about your goals. We'll help you plan what comes next.</p></div><a class="btn btn-dark" href="{{ url_for('main.contact') }}">Book a Free Consultation →</a></section>
+{% endblock %}

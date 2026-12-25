@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Contact | Book a Free Consultation{% endblock %}
+{% block content %}
+<section class="page-hero container contact-heading"><p class="eyebrow">GET IN TOUCH</p><h1>Book a Free<br>Consultation.</h1><p>Share a few details and we'll help you find the right learning path for your child.</p></section>
+<section class="container contact-layout">
+    <form class="consult-form" method="POST" action="{{ url_for('main.contact') }}" id="consultationForm">
+        <div class="form-row"><label>Parent Name<input name="name" type="text" placeholder="Your name" required></label><label>Email Address<input name="email" type="email" placeholder="you@example.com" required></label></div>
+        <div class="form-row"><label>WhatsApp Number<input name="phone" type="tel" placeholder="+91" required></label><label>Student Grade<select name="grade"><option value="">Select grade</option>{% for g in ["MYP 1","MYP 2","MYP 3","MYP 4","MYP 5","IBDP Year 1","IBDP Year 2"] %}<option>{{ g }}</option>{% endfor %}</select></label></div>
+        <label>Curriculum<select name="curriculum"><option value="">Select curriculum</option><option>MYP</option><option>IBDP</option><option>Not sure yet</option></select></label>
+        <label>Subject of Interest<select name="subject"><option value="">Select subject</option>{% for s in ["Physics","Chemistry","Biology","Mathematics","Business Management","Psychology","Design Technology","English","Other"] %}<option>{{ s }}</option>{% endfor %}</select></label>
+        <label>Preferred Schedule<select name="schedule"><option value="">Select preferred schedule</option><option>Online</option><option>Offline</option><option>Flexible / To be discussed</option></select></label>
+        <button class="btn btn-dark submit-btn" type="submit">Book a Free Consultation →</button>
+        <small class="form-note">By submitting, you agree to be contacted about your enquiry.</small>
+    </form>
+    <aside class="contact-details">
+        <a class="contact-method" href="https://wa.me/" target="_blank" rel="noopener"><span>◉</span><div><b>WhatsApp</b><small>Chat with us directly</small></div><strong>→</strong></a>
+        <a class="contact-method" href="mailto:innovativeeducation@gmail.com"><span>✉</span><div><b>Email</b><small>innovativeeducation@gmail.com</small></div><strong>→</strong></a>
+        <div class="contact-method"><span>⌖</span><div><b>Our Location</b><small>Noida, India<br>(Online worldwide)</small></div><strong>→</strong></div>
+        <div class="contact-note"><b>Not sure where to begin?</b><p>Tell us what your child needs help with. We'll help you understand the options.</p></div>
+    </aside>
+</section>
+{% endblock %}

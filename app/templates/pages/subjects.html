@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Subjects | Innovative Education{% endblock %}
+{% block content %}
+<section class="page-hero container"><p class="eyebrow">OUR SUBJECTS</p><h1>Expert Support<br>Across IB Subjects.</h1><p>Personalised tutoring, resources and guidance for MYP and IBDP.</p></section>
+<section class="container subjects-area">
+    <div class="filter-row" role="group" aria-label="Filter subjects">
+        <button class="filter-btn active" data-filter="All">All</button>
+        {% for category in ["Sciences", "Humanities", "Languages", "Business", "Arts & Design"] %}<button class="filter-btn" data-filter="{{ category }}">{{ category }}</button>{% endfor %}
+    </div>
+    <div class="subject-grid">
+        {% for icon, name, level, category in subjects %}
+        <a class="subject-card" data-category="{{ category }}" href="{{ url_for('main.contact') }}"><span class="subject-symbol">{{ icon }}</span><h3>{{ name }}</h3><p>{{ level }}</p><span class="card-arrow">→</span></a>
+        {% endfor %}
+    </div>
+    <div class="notice-bar"><div><strong>Not sure which subject or level?</strong><p>Book a free consultation and we'll guide you.</p></div><a class="btn btn-dark" href="{{ url_for('main.contact') }}">Book a Free Consultation →</a></div>
+</section>
+{% endblock %}
+{% block scripts %}<script>$(function(){ $('.filter-btn').on('click', function(){ const f=$(this).data('filter'); $('.filter-btn').removeClass('active'); $(this).addClass('active'); $('.subject-card').each(function(){ $(this).toggle(f==='All' || $(this).data('category')===f); }); }); });</script>{% endblock %}
